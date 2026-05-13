@@ -52,7 +52,79 @@ This is better for scheduled jobs.
 | `scripts/Check-M365PasswordNeverExpires.ps1` | Daily check script |
 | `scripts/Register-DailyScheduledTask.ps1` | Creates a Windows Scheduled Task |
 | `scripts/Create-LocalMachineCertificate.ps1` | Creates a certificate for app-only auth |
+| `.github/workflows/daily-passwordneverexpires-check.yml` | GitHub Actions daily check |
 | `docs/Conversation-Summary.md` | Sanitised conversation summary |
+
+## GitHub Actions Daily Check
+
+This repo can also run the check in GitHub Actions every day.
+
+The workflow file is:
+
+```text
+.github/workflows/daily-passwordneverexpires-check.yml
+```
+
+It runs daily at:
+
+```text
+00:00 UTC
+```
+
+That is:
+
+```text
+08:00 Malaysia time
+```
+
+You can also run it manually from the GitHub **Actions** tab.
+
+### Required GitHub Secrets
+
+Go to:
+
+```text
+GitHub repo > Settings > Secrets and variables > Actions > New repository secret
+```
+
+Create these secrets:
+
+| Secret name | Value |
+|---|---|
+| `M365_TENANT_ID` | Microsoft Entra Directory tenant ID |
+| `M365_CLIENT_ID` | App registration Application client ID |
+| `M365_CLIENT_SECRET` | App registration client secret |
+| `M365_TARGET_USER` | Target email, for example `abc@abc.com.my` |
+
+Do not put the real email inside public files.
+
+Use `M365_TARGET_USER` secret instead.
+
+### Required Microsoft Graph Permission
+
+The Entra app registration needs:
+
+```text
+Microsoft Graph > Application permission > User.Read.All
+```
+
+Then click:
+
+```text
+Grant admin consent
+```
+
+### Good GitHub Actions Result
+
+```text
+RequireChangePasswordNextLogin : NO
+PasswordNeverExpires           : YES
+Status                         : PASS
+```
+
+If the result is `FAIL`, the workflow fails.
+
+That means the account is not in the expected password state.
 
 ## Step 1: Prepare Folder On Local Server
 
