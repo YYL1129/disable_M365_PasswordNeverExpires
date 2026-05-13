@@ -1,0 +1,9 @@
+logs/
+cert/
+*.json
+*.log
+*.pfx
+*.cer
+*.key
+*.secret
+*.env
